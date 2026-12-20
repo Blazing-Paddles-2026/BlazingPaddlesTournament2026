@@ -1104,7 +1104,7 @@ button { font: inherit; cursor: pointer; background: none; border: 0; color: inh
 }
 
 @media (max-width: 760px) {
-  /* Keep the Register CTA visible on phones — just make it compact */
+  /* Keep header actions compact on phones. */
   .header-cta {
     display: inline-flex;
     padding: 8px 12px;
@@ -1117,6 +1117,10 @@ button { font: inherit; cursor: pointer; background: none; border: 0; color: inh
   .primary-nav {
     position: absolute;
     top: 72px; left: 0; right: 0;
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    visibility: hidden;
     background: var(--bg-elev);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
@@ -1127,6 +1131,7 @@ button { font: inherit; cursor: pointer; background: none; border: 0; color: inh
     transition: opacity .2s ease, transform .25s ease;
   }
   .primary-nav.is-open {
+    visibility: visible;
     opacity: 1; transform: translateY(0); pointer-events: auto;
   }
   .primary-nav ul {
@@ -1179,3 +1184,5 @@ button { font: inherit; cursor: pointer; background: none; border: 0; color: inh
 
 /* Confirmed 2026 sponsor recognition */
 .confirmed-sponsors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.confirmed-sponsor{margin:0;min-width:0}.confirmed-sponsor img{display:block;width:100%;height:auto;border-radius:12px}.confirmed-sponsor figcaption{padding:12px 0;line-height:1.4}.confirmed-sponsor strong,.confirmed-sponsor span{display:block}.confirmed-sponsor span{font-size:14px;margin-top:4px}@media(min-width:900px){.confirmed-sponsors{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:420px){.confirmed-sponsors{grid-template-columns:1fr}}
+
+#our-sponsors, #sponsor-levels { scroll-margin-top: 84px; }

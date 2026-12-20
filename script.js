@@ -33,15 +33,24 @@
   const menuBtn = document.getElementById('menuToggle');
   const nav = document.querySelector('.primary-nav');
   if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
+    const setMenu = (open) => {
+      nav.classList.toggle('is-open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenu(false);
     });
-    nav.addEventListener('click', (e) => {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        menuBtn.focus();
       }
     });
+    document.addEventListener('click', (event) => {
+      if (!nav.contains(event.target) && !menuBtn.contains(event.target)) setMenu(false);
+    });
+    window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
   }
 })();

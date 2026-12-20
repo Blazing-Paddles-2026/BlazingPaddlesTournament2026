@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=khand@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261220" />
 
   <!-- JSON-LD Event Schema -->
   <script type="application/ld+json">
@@ -81,7 +81,7 @@
         </span>
       </a>
 
-      <nav class="primary-nav" aria-label="Primary">
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
           <li><a href="#event">Event</a></li>
           <li><a href="#divisions">Players</a></li>
@@ -96,7 +96,7 @@
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" id="menuToggle">
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" id="menuToggle" aria-controls="primaryNav">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -142,7 +142,7 @@
           </ul>
 
           <div class="hero-ctas">
-            <a class="btn btn-ghost" href="sponsor.html">Sponsor Information</a>
+            <a class="btn btn-ghost" href="sponsor.html">2026 Sponsors</a>
           </div>
 
           <p class="update-note">
@@ -335,8 +335,8 @@
           </details>
 
           <details class="faq-item">
-            <summary>How can my business sponsor?</summary>
-            <p>Visit the dedicated <a href="sponsor.html">Blazing Paddles sponsor page</a>, email <a href="mailto:info@roundrockfirefoundation.org">info@roundrockfirefoundation.org</a>, or call (512) 967-1007.</p>
+            <summary>Who sponsored the 2026 tournament?</summary>
+            <p>Kalahari Resorts &amp; Conventions was our presenting sponsor. <a href="sponsor.html#our-sponsors">See all 2026 sponsors</a>.</p>
           </details>
 
           <details class="faq-item">
@@ -378,6 +378,6 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261220" defer></script>
 </body>
 </html>
